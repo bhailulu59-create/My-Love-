@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Love Terminal ❤️</title>
+
+<style>
+
+body{
+margin:0;
+background:#0a0a0a;
+font-family:monospace;
+color:#00ff9c;
+overflow:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+/* PASSWORD PAGE */
+
+.passwordPage{
+text-align:center;
+color:white;
+}
+
+.passwordPage h1{
+color:#ff4d6d;
+}
+
+.heartInput{
+font-size:22px;
+padding:10px;
+border-radius:10px;
+border:none;
+text-align:center;
+width:120px;
+}
+
+.unlockBtn{
+margin-top:15px;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:#ff4d6d;
+color:white;
+cursor:pointer;
+}
+
+/* MAIN PAGE */
+
+.container{
+display:none;
+width:600px;
+background:#111;
+border-radius:15px;
+box-shadow:0 0 40px #ff0055;
+padding:30px;
+text-align:center;
+}
+
+h1{
+color:#ff4d6d;
+}
+
+#terminal{
+text-align:left;
+height:180px;
+overflow:hidden;
+margin-top:20px;
+font-size:15px;
+}
+
+button{
+padding:12px 25px;
+border:none;
+border-radius:30px;
+cursor:pointer;
+font-size:16px;
+margin:10px;
+}
+
+#yes{
+background:#ff4d6d;
+color:white;
+}
+
+#no{
+background:#222;
+color:white;
+position:absolute;
+}
+
+#result{
+display:none;
+font-size:22px;
+margin-top:20px;
+color:#ffcc00;
+}
+
+.gifs{
+display:none;
+margin-top:20px;
+}
+
+.gifs img{
+width:120px;
+margin:5px;
+border-radius:10px;
+}
+
+/* HEARTS */
+
+.hearts{
+position:absolute;
+color:red;
+font-size:20px;
+animation:fall 5s linear infinite;
+}
+
+@keyframes fall{
+0%{transform:translateY(-10vh)}
+100%{transform:translateY(100vh)}
+}
+
+/* CONFETTI */
+
+.confetti{
+position:absolute;
+width:8px;
+height:8px;
+animation:confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall{
+0%{transform:translateY(-10vh) rotate(0deg)}
+100%{transform:translateY(100vh) rotate(720deg)}
+}
+
+/* SECOND PAGE */
+
+.page2{
+display:none;
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:#000;
+color:white;
+text-align:center;
+padding-top:120px;
+}
+
+.page2 h1{
+font-size:40px;
+color:#ff4d6d;
+}
+
+.kiss{
+position:absolute;
+font-size:30px;
+animation:kissFall 6s linear infinite;
+}
+
+@keyframes kissFall{
+0%{transform:translateY(-10vh)}
+100%{transform:translateY(100vh)}
+}
+
+.page2 img{
+width:150px;
+margin:10px;
+border-radius:15px;
+}
+
+</style>
+</head>
+
+<body>
+
+
+<!-- PASSWORD PAGE -->
+
+<div class="passwordPage" id="passwordPage">
+
+<h1>❤️ Secret Love Password ❤️</h1>
+<p>Enter the 4 letter password</p>
+
+<input class="heartInput" id="password" type="password" maxlength="4">
+
+<br>
+
+<button class="unlockBtn" onclick="unlock()">Unlock 💕</button>
+
+</div>
+
+
+<!-- MAIN PAGE -->
+
+<div class="container" id="page1">
+
+<h1> My Babbbyyy ISHA 💻❤️</h1>
+
+<div id="terminal"></div>
+
+<button id="yes">Okay Babby ❤️</button>
+<button id="no">Nooo Babby 😢</button>
+
+<div id="result">
+🎉 Wohooooooo ISHA 🎉 <br><br>
+YOU JUST UNLOCKED MY HEART 💕
+</div>
+
+<div class="gifs" id="gifs">
+
+<img src="https://media.tenor.com/0AVbKGY_MxMAAAAC/love-bear.gif">
+<img src="https://in.pinterest.com/pin/blessed--392516923775650031/">
+<img src="https://media.tenor.com/2roX3uxz_68AAAAC/love-heart.gif">
+
+</div>
+
+<br>
+<button id="next" style="display:none;">Next Surprise 💕</button>
+
+</div>
+
+
+<!-- PAGE 2 -->
+
+<div class="page2" id="page2">
+
+<h1>ISHA I LOVE YOU 💕💋</h1>
+
+<img src="https://media.tenor.com/0AVbKGY_MxMAAAAC/love-bear.gif">
+<img src="https://media.tenor.com/Q5N4V7k6j0IAAAAC/cute-love.gif">
+<img src="https://media.tenor.com/2roX3uxz_68AAAAC/love-heart.gif">
+
+</div>
+
+
+<!-- SOUND -->
+
+<audio id="cuteSound">
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_9f6c8d4c0f.mp3?filename=success-fanfare-trumpets-6185.mp3">
+</audio>
+
+
+<script>
+
+/* PASSWORD */
+
+function unlock(){
+
+const pass=document.getElementById("password").value.toLowerCase()
+
+if(pass==="isha"){
+
+document.getElementById("cuteSound").play()
+
+document.getElementById("passwordPage").style.display="none"
+document.getElementById("page1").style.display="block"
+
+}else{
+
+alert("Wrong password 😢 Try again ❤️")
+
+}
+
+}
+
+
+/* TERMINAL */
+
+const lines=[
+"Booting LoveOS v1.0...",
+"Scanning heart database...",
+"Searching for the cutest girl...",
+"Match Found ✔",
+"Name Detected: ISHA ❤️",
+"Initializing Love Protocol...",
+"Connecting to ISHA's heart...",
+"Status: Deeply Falling in Love with ISHA ❤️",
+"Press Okay Babby ❤️ for something something my babbyyy ..."
+]
+
+let index=0
+let char=0
+const terminal=document.getElementById("terminal")
+
+function type(){
+
+if(index<lines.length){
+
+if(char<lines[index].length){
+
+terminal.innerHTML+=lines[index].charAt(char)
+char++
+setTimeout(type,35)
+
+}else{
+
+terminal.innerHTML+="<br>"
+index++
+char=0
+setTimeout(type,400)
+
+}
+
+}
+
+}
+
+type()
+
+
+/* RUN BUTTON */
+
+const noBtn=document.getElementById("no")
+
+noBtn.addEventListener("mouseover",()=>{
+
+const x=Math.random()*(window.innerWidth-100)
+const y=Math.random()*(window.innerHeight-50)
+
+noBtn.style.left=x+"px"
+noBtn.style.top=y+"px"
+
+})
+
+
+/* YES BUTTON */
+
+document.getElementById("yes").onclick=()=>{
+
+document.getElementById("cuteSound").play()
+
+document.getElementById("result").style.display="block"
+document.getElementById("gifs").style.display="block"
+document.getElementById("next").style.display="inline-block"
+
+createConfetti()
+
+}
+
+
+/* NEXT PAGE */
+
+document.getElementById("next").onclick=()=>{
+
+document.getElementById("page1").style.display="none"
+document.getElementById("page2").style.display="block"
+
+setInterval(kissRain,300)
+
+}
+
+
+/* HEARTS */
+
+function hearts(){
+
+const heart=document.createElement("div")
+heart.className="hearts"
+heart.innerHTML="❤️"
+
+heart.style.left=Math.random()*100+"vw"
+
+document.body.appendChild(heart)
+
+setTimeout(()=>{heart.remove()},5000)
+
+}
+
+setInterval(hearts,300)
+
+
+/* CONFETTI */
+
+function createConfetti(){
+
+for(let i=0;i<120;i++){
+
+const conf=document.createElement("div")
+conf.className="confetti"
+
+conf.style.left=Math.random()*100+"vw"
+conf.style.background=`hsl(${Math.random()*360},100%,50%)`
+
+document.body.appendChild(conf)
+
+setTimeout(()=>{conf.remove()},3000)
+
+}
+
+}
+
+
+/* KISS RAIN */
+
+function kissRain(){
+
+const kiss=document.createElement("div")
+kiss.className="kiss"
+kiss.innerHTML="💋💋💋💋"
+
+kiss.style.left=Math.random()*100+"vw"
+
+document.body.appendChild(kiss)
+
+setTimeout(()=>{kiss.remove()},6000)
+
+}
+
+</script>
+</body>
+</html>
